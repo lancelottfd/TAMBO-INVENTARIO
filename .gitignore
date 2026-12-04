@@ -1,0 +1,10 @@
+target/
+logs/
+.idea/
+.vscode/
+*.iml
+.env
+.DS_Store
+src/main/resources/application-dev.properties
+*.log
+zap-reporte*
