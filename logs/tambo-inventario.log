@@ -1,0 +1,5 @@
+2026-12-04T00:09:18.455-05:00 level=INFO  app=inventario-tambo thread=SpringApplicationShutdownHook requestId=na user=anon logger=o.s.b.w.e.tomcat.GracefulShutdown msg="Commencing graceful shutdown. Waiting for active requests to complete"
+2026-12-04T00:09:18.565-05:00 level=INFO  app=inventario-tambo thread=tomcat-shutdown requestId=na user=anon logger=o.s.b.w.e.tomcat.GracefulShutdown msg="Graceful shutdown complete"
+2026-12-04T00:09:18.707-05:00 level=INFO  app=inventario-tambo thread=SpringApplicationShutdownHook requestId=na user=anon logger=o.s.o.j.LocalContainerEntityManagerFactoryBean msg="Closing JPA EntityManagerFactory for persistence unit 'default'"
+2026-12-04T00:09:18.790-05:00 level=INFO  app=inventario-tambo thread=SpringApplicationShutdownHook requestId=na user=anon logger=com.zaxxer.hikari.HikariDataSource msg="HikariPool-1 - Shutdown initiated..."
+2026-12-04T00:09:18.794-05:00 level=INFO  app=inventario-tambo thread=SpringApplicationShutdownHook requestId=na user=anon logger=com.zaxxer.hikari.HikariDataSource msg="HikariPool-1 - Shutdown completed."

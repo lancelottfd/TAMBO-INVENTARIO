@@ -1,0 +1,18 @@
+# Ejemplos de reglas de alerta (opcional). Se referencian desde prometheus.yml con rule_files.
+groups:
+  - name: tambo
+    rules:
+      - alert: AppCaida
+        expr: up{job="inventario-tambo"} == 0
+        for: 1m
+      - alert: ErroresDeServidor
+        expr: sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) > 0.1
+        for: 5m
+      - alert: LatenciaAlta
+        expr: histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket[5m])) by (le)) > 1
+        for: 5m
+      - alert: ProductosAgotados
+        expr: tambo_productos_agotados > 5
+        for: 10m
+      - alert: LoginsFallidos
+        expr: increase(tambo_auth_intentos_total{resultado="fallo"}[5m]) > 10

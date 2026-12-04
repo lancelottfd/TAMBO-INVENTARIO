@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Configuración básica de la página -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acceso | Tambo Inventario</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body class="login-page">
+
+<!--  FORMULARIO DE INICIO DE SESIÓN  -->
+<main class="login-card">
+
+    <!-- Logo del sistema -->
+    <img
+        class="login-logo"
+        th:src="@{/css/a5b780d43f85fc8627c96656169213ff.png}"
+        alt="Logo Tambo"
+    >
+
+    <h1>Control de inventario</h1>
+
+    <!-- Mensajes de autenticación -->
+    <div class="alert error" th:if="${param.error}">
+        Usuario o contraseña incorrectos.
+    </div>
+
+    <div class="alert success" th:if="${param.logout}">
+        Sesión cerrada correctamente.
+    </div>
+
+    <div class="alert success" th:if="${param.registrado}">Cuenta creada. Ya puede iniciar sesión.</div>
+
+    <!-- Formulario -->
+    <form th:action="@{/login}" method="post">
+        <label>Usuario</label>
+        <input
+            name="username"
+            autocomplete="username"
+            required
+        >
+
+        <label>Contraseña</label>
+        <input
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            required
+        >
+
+        <button class="primary full" type="submit">
+            Ingresar al sistema
+        </button>
+    </form>
+    <p style="text-align:center;margin-top:18px"><a th:href="@{/registro}">Registrar nuevo usuario</a></p>
+</main>
+
+</body>
+</html>

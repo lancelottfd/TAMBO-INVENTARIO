@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Configuración de la página -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movimientos | Tambo Inventario</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+
+<!-- Barra de navegación -->
+<div th:replace="~{fragments :: nav}"></div>
+
+<main class="container">
+
+    <!--  ENCABEZADO  -->
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">TRAZABILIDAD</p>
+            <h1>Movimientos de inventario</h1>
+            <p class="muted">
+                Cada entrada o salida actualiza el stock y queda registrada.
+            </p>
+        </div>
+    </div>
+
+    <!--  MENSAJES  -->
+    <div class="alert success" th:if="${param.registrado}">
+        Movimiento registrado y stock actualizado.
+    </div>
+
+    <div class="alert success" th:if="${param.cancelado}">
+        Movimiento cancelado y stock revertido correctamente.
+    </div>
+
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+    <!--  REGISTRO DE MOVIMIENTO = -->
+    <section class="panel">
+        <h2>Registrar movimiento</h2>
+        <form class="form-grid" th:action="@{/movimientos}" method="post">
+            <div class="wide">
+                <label>Producto</label>
+                <select name="productoId" required>
+                    <option value="">Seleccionar producto</option>
+                    <option
+                        th:each="p : ${productos}"
+                        th:value="${p.id}"
+                        th:text="${p.codigo + ' — ' + p.nombre + ' (stock: ' + p.stock + ')'}"
+                    ></option>
+                </select>
+            </div>
+            <div>
+                <label>Tipo</label>
+                <select name="tipo" required>
+                    <option value="ENTRADA">Entrada</option>
+                    <option value="SALIDA">Salida</option>
+                </select>
+            </div>
+            <div>
+                <label>Cantidad</label>
+                <input
+                    name="cantidad"
+                    type="number"
+                    min="1"
+                    required
+                >
+            </div>
+            <div>
+                <label>Ubicación / destino</label>
+                <input
+                    name="ubicacion"
+                    maxlength="150"
+                    required
+                    placeholder="Ej. Tienda Tambo Cayma, Almacén A-02..."
+                >
+            </div>
+            <div class="wide">
+                <label>Motivo</label>
+                <input
+                    name="motivo"
+                    maxlength="200"
+                    placeholder="Reposición, merma, ajuste..."
+                >
+            </div>
+
+            <div class="wide">
+                <button class="primary" type="submit">
+                    Registrar movimiento
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!--  HISTORIAL DE MOVIMIENTOS  -->
+    <section class="panel">
+        <h2>Historial reciente</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Producto</th>
+                    <th>Tipo</th>
+                    <th>Cantidad</th>
+                    <th>Motivo</th>
+                    <th>Ubicación / destino</th>
+                    <th>Usuario responsable (quien registró)</th>
+                    <th>Cancelado por</th>
+                    <th>Estado</th>
+                    <th>PDF</th>
+                    <th>Acción</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr
+                    th:each="m : ${movimientos}"
+                    th:classappend="${m.cancelado} ? 'row-cancelled'"
+                >
+                    <td th:text="${#temporals.format(m.fecha,'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="${m.producto.nombre}"></td>
+
+                    <td>
+                        <span
+                            class="tag"
+                            th:text="${m.tipo}"
+                            th:classappend="${m.tipo == 'ENTRADA'} ? ' tag-green' : ' tag-red'"
+                        ></span>
+                    </td>
+
+                    <td th:text="${m.cantidad}"></td>
+                    <td th:text="${m.motivo}"></td>
+                    <td th:text="${m.ubicacion}"></td>
+                    <td th:text="${m.usuario}"></td>
+                    <td th:text="${m.canceladoPor != null ? m.canceladoPor : '—'}"></td>
+
+                    <td>
+                        <span
+                            class="tag tag-green"
+                            th:if="${!m.cancelado}"
+                        >ACTIVO</span>
+
+                        <span
+                            class="tag tag-yellow"
+                            th:if="${m.cancelado}"
+                        >CANCELADO</span>
+                    </td>
+
+                    <td>
+                        <a
+                            th:href="@{/movimientos/{id}/pdf(id=${m.id})}"
+                            target="_blank"
+                        >
+                            Ver PDF
+                        </a>
+                    </td>
+
+                    <td>
+                        <form
+                            th:if="${!m.cancelado}"
+                            th:action="@{/movimientos/{id}/cancelar(id=${m.id})}"
+                            method="post"
+                            onsubmit="return confirm('¿Deseas cancelar este movimiento? El stock será revertido.');"
+                        >
+                            <button class="text-button" type="submit">
+                                Cancelar
+                            </button>
+                        </form>
+
+                        <span
+                            class="sub"
+                            th:if="${m.cancelado}"
+                        >
+                            Sin acciones
+                        </span>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(movimientos)}">
+                    <td colspan="11" class="empty">
+                        No hay movimientos registrados.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>

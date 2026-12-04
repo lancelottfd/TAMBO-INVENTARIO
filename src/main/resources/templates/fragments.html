@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<!--  BARRA DE NAVEGACIÓN  -->
+<nav th:fragment="nav" class="nav">
+
+    <!-- Logo principal -->
+    <a class="brand" th:href="@{/}" aria-label="Tambo Inventario">
+        <img
+            class="brand-logo"
+            th:src="@{/css/a5b780d43f85fc8627c96656169213ff.png}"
+            alt="Logo Tambo"
+        >
+        <span>Inventario</span>
+    </a>
+
+    <!-- Enlaces principales -->
+    <div class="links">
+        <a th:href="@{/}">Panel</a>
+        <a th:href="@{/productos}">Productos</a>
+        <a th:href="@{/movimientos}">Movimientos</a>
+
+        <!-- Enlace de alertas con cantidad exacta -->
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/usuarios}">Usuarios</a>
+        <a th:href="@{/alertas}" class="alert-link">
+            Alertas de stock
+            <span
+                class="notification-badge"
+                th:if="${totalBajos != null and totalBajos > 0}"
+                th:text="${totalBajos}"
+            >0</span>
+        </a>
+    </div>
+
+    <!-- Usuario y cierre de sesión -->
+    <div class="session-area">
+        <span class="user-name" th:text="${usuarioActual}">Usuario</span>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="logout" type="submit">Cerrar sesión</button>
+        </form>
+    </div>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+package pe.tambo.inventario.config;
+import org.springframework.context.annotation.*; import org.springframework.security.config.annotation.web.builders.HttpSecurity; import org.springframework.security.core.userdetails.*; import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder; import org.springframework.security.crypto.password.PasswordEncoder; import org.springframework.security.provisioning.InMemoryUserDetailsManager; import org.springframework.security.web.SecurityFilterChain; import pe.tambo.inventario.dao.UsuarioCuentaRepository;
+@Configuration public class SecurityConfig {
+ @Bean PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder();}
+ @Bean UserDetailsService userDetailsService(UsuarioCuentaRepository repo,PasswordEncoder encoder){
+  UserDetails admin=User.withUsername(System.getenv().getOrDefault("TAMBO_USER","admin")).password(encoder.encode(System.getenv().getOrDefault("TAMBO_PASSWORD","Cambiar123!"))).roles("ADMIN").build(); UserDetailsService memory=new InMemoryUserDetailsManager(admin);
+  return username->{var u=repo.findByUsername(username); if(u.isPresent()){String rol=u.get().getRol();return User.withUsername(u.get().getUsername()).password(u.get().getPassword()).roles(rol.equals("USER")?"USER":"CLIENTE").build();} return memory.loadUserByUsername(username);};
+ }
+ @Bean SecurityFilterChain filterChain(HttpSecurity http)throws Exception{http.authorizeHttpRequests(auth->auth.requestMatchers("/css/**","/login","/registro","/registro/**").permitAll().requestMatchers("/actuator/health","/actuator/health/**","/actuator/info").permitAll().requestMatchers("/actuator/**").hasRole("ADMIN").requestMatchers("/usuarios/**").hasRole("ADMIN").requestMatchers("/productos/**","/movimientos/**","/alertas/**").hasAnyRole("ADMIN","USER").requestMatchers("/").hasAnyRole("ADMIN","USER").anyRequest().authenticated()).httpBasic(basic->{}).formLogin(form->form.loginPage("/login").defaultSuccessUrl("/",true).permitAll()).logout(logout->logout.logoutSuccessUrl("/login?logout"));return http.build();}
+}

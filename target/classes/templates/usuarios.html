@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Administrar usuarios | Tambo</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="container" style="max-width:1100px;margin:30px auto;padding:20px">
+<h1>Administrar usuarios</h1><p>Solo el encargado de inventario puede acceder a esta sección. Las contraseñas no se muestran.</p>
+<div class="alert success" th:if="${param.actualizado}">Permisos actualizados.</div><div class="alert error" th:if="${param.error}">No se pudo cambiar el permiso.</div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="padding:12px;text-align:left">ID</th><th style="padding:12px;text-align:left">Nombre</th><th style="padding:12px;text-align:left">DNI</th><th style="padding:12px;text-align:left">Usuario</th><th style="padding:12px;text-align:left">Permiso actual</th><th style="padding:12px;text-align:left">Cambiar permiso</th></tr></thead>
+<tbody><tr th:each="u : ${usuarios}" style="border-top:1px solid #ddd"><td th:text="${u.id}" style="padding:12px">1</td><td th:text="${u.nombre}" style="padding:12px">Nombre</td><td th:text="${u.dni}" style="padding:12px">DNI</td><td th:text="${u.username}" style="padding:12px">usuario</td><td th:text="${u.rol == 'USER' ? 'Administrador' : (u.rol == 'CLIENTE' ? 'Usuario de inventario' : 'Gerente de inventario')}" style="padding:12px">CLIENTE</td><td style="padding:12px"><form th:action="@{/usuarios/{id}/rol(id=${u.id})}" method="post" style="display:flex;gap:8px;align-items:center"><select name="rol"><option value="USER" th:selected="${u.rol == 'USER'}">Administrador</option><option value="CLIENTE" th:selected="${u.rol == 'CLIENTE'}">Usuario de inventario</option></select><button type="submit">Guardar</button></form></td></tr></tbody></table></div>
+</main></body></html>

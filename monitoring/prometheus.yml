@@ -1,0 +1,13 @@
+# Prometheus: recolecta métricas de la app cada 15 s.
+# Usa la cuenta ADMIN (/actuator/** exige rol ADMIN).
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: inventario-tambo
+    metrics_path: /actuator/prometheus
+    basic_auth:
+      username: admin
+      password: Cambiar123!      # <- usa TAMBO_PASSWORD
+    static_configs:
+      - targets: ['host.docker.internal:8080']

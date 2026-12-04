@@ -1,0 +1,1 @@
+package pe.tambo.inventario.dao; import pe.tambo.inventario.model.UsuarioCuenta; import org.springframework.data.jpa.repository.JpaRepository; import java.util.Optional; public interface UsuarioCuentaRepository extends JpaRepository<UsuarioCuenta,Long>{Optional<UsuarioCuenta> findByUsername(String username); Optional<UsuarioCuenta> findByDni(String dni);}

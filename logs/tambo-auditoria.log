@@ -1,0 +1,1 @@
+2026-12-04T00:08:18.083-05:00 level=INFO  app=inventario-tambo thread=http-nio-8080-exec-1 requestId=na user=anon logger=AUDITORIA msg="LOGIN_OK usuario=admin"
